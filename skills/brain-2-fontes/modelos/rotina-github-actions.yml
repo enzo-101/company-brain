@@ -1,0 +1,42 @@
+# Modelo de rotina agendada no próprio repositório.
+# Salve em .github/workflows/fontes-sync-<fonte>.yml e ajuste os três pontos marcados.
+# O token da ferramenta fica em Settings > Secrets and variables > Actions, nunca neste arquivo.
+
+name: fontes-sync-meetings            # 1. troque pelo nome da fonte
+
+on:
+  schedule:
+    - cron: "17 * * * *"              # 2. a cada hora, no minuto 17. Horário em UTC
+  workflow_dispatch: {}               # permite rodar à mão para testar
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fontes-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Buscar o que é novo
+        env:
+          TOKEN_DA_FERRAMENTA: ${{ secrets.TOKEN_DA_FERRAMENTA }}
+        # 3. o script é escrito a partir da documentação oficial da ferramenta.
+        # Ele não imprime título nem conteúdo do que foi excluído.
+        run: python operacao/rotinas/sync-meetings.py
+
+      - name: Gravar só a pasta da fonte
+        run: |
+          git config user.name "rotina-da-memoria"
+          git config user.email "rotina-da-memoria@users.noreply.github.com"
+          git add meetings/
+          git diff --cached --quiet || git commit -m "fontes: sync meetings"
+          git push

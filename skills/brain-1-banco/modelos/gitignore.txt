@@ -1,0 +1,18 @@
+# Obsidian: preferências de cada pessoa
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/appearance.json
+.obsidian/hotkeys.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Segredos e estado de rotinas nunca entram
+*.token
+*.key
+.env
+.env.*
+segredos/
+estado-local/
+logs/
