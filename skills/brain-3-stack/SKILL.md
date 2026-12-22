@@ -20,6 +20,26 @@ description: Etapa 3 do Company Brain. Escolhe e instala o servidor de memória 
 
 Nunca corrija a memória só no servidor: corrija a página na pasta e sincronize.
 
+## Condução da experiência
+
+Leia o objetivo, o modo, as decisões e o próximo passo em `.brain/estado.md` quando existir. Retome no primeiro ponto pendente. Se a pessoa pediu o percurso completo, avance entre as skills sem exigir novos comandos. Se pediu só uma etapa, respeite o recorte. Não transforme uma sugestão de próximo comando em uma pausa.
+
+- Antes de uma decisão, mostre uma conquista observável e explique a próxima necessidade com uma pergunta do trabalho da pessoa. Por exemplo, “Já encontrei o limite aprovado na pasta. Para a equipe consultar de outros computadores, precisamos decidir onde guardar a cópia compartilhada.” Use apenas fatos verificados.
+- Na primeira vez que um termo técnico fizer diferença, explique a ação em linguagem comum. Diga o que muda para quem usa, quem verá os dados, onde eles passam, o custo conhecido ou incerto e como voltar atrás, quando relevante. Explique o motivo da recomendação e o que se perde em cada alternativa. Se os botões forem curtos, dê contexto antes de exibi-los. Se a pessoa perguntar “por quê?”, responda antes de retomar a decisão. Dúvida não é consentimento.
+- Separe escolha do caminho, autorização de ação sensível e teste. Só peça autorização no ponto de uso, com escopo concreto. Não repita autorizações válidas. Faça o restante que for independente. Não peça que a pessoa escolha tecnologias só para conhecer o produto.
+- Para uma demonstração fictícia, use uma pasta isolada, papéis inventados e fontes sintéticas. Simule as decisões reversíveis e identifique as suposições. Não peça entrevistas reais, credenciais nem acesso a contas. Não publique, instale serviços ou mude instruções globais. Mostre o equivalente em produção e o teste necessário. Distinga simulado, verificado e pendente. Se a pessoa pedir uma implantação real depois, comece em pasta separada, sem promover fatos ou aprovações fictícias.
+- Mantenha um guia vivo para a pessoa no README.md da base, preservando conteúdo existente. Atualize ao concluir cada etapa ou diante de bloqueio. Inclua a pergunta de sucesso, resposta com link e data, público e exclusões, decisões com motivo, passos para repetir, teste realizado, lacunas e próxima ação com responsável. No modo fictício, ensine a substituir cada exemplo pelo material próprio. Guarde o andamento técnico no estado e ligue os dois. Ao fechar, ofereça o guia e uma pergunta para experimentar. Os limites de linhas abaixo só se aplicam à mensagem, nunca ao guia.
+
+### Quando apresentar esta escolha
+
+Primeiro confira o estado e mostre a resposta que a pasta já fornece com a fonte. Se as etapas anteriores estiverem incompletas, conclua o que estiver no escopo antes de comparar serviços. Na demonstração fictícia, mostre como seria o uso por outra pessoa, registre a arquitetura como simulação e siga para o ensaio da distribuição e a prova em arquivos. Só proponha um servidor real quando a pessoa solicitar essa passagem.
+
+Para implantação real, comece pelo uso. Exemplo adaptável de pergunta após a demonstração da pasta: “Hoje a IA consegue responder quando você abre esta pasta. Quem precisa consultar o conteúdo no dia a dia?” Se já souber, pule. Explique as consequências antes de pedir a escolha técnica.
+
+- Continuar na pasta permite testar e corrigir agora, sem serviço de memória adicional. A consulta depende do acesso aos arquivos. Se a pessoa escolher isso, registre o servidor como adiado e siga para a prova por arquivos.
+- Buscar automaticamente permite que a IA encontre trechos ao receber uma pergunta. Explique que MCP é a conexão da IA com a ferramenta de busca, e recall é a busca. Mostre uma pergunta e a fonte que se espera recuperar. Só depois compare as formas viáveis de hospedar o serviço no passo 3.
+- Não confunda rodar localmente com processamento integralmente local. Informe se algum texto será enviado ao fornecedor do modelo. Separe custos de instalação, processamento e manutenção. Se não souber o preço, diga o que falta para estimar.
+
 ## Como perguntar
 
 Toda pergunta à pessoa, inclusive os pedidos de ok, é feita com a ferramenta de pergunta estruturada do agente (`AskUserQuestion` no Claude Code), nunca como texto solto no chat.
@@ -43,7 +63,7 @@ A janela de permissão de administrador, a reinicialização e o primeiro login 
 
 ## Limites
 
-- Peça ok antes de: instalar algo, usar uma chave, abrir uma porta e rodar a carga. A carga usa um modelo de linguagem e custa dinheiro.
+- Peça ok antes de: instalar algo, usar uma chave, abrir uma porta e rodar a carga. Avise sobre o custo do modelo quando aplicável.
 - Você não cria conta em serviço nenhum. Quem cria é a pessoa.
 - Chaves ficam em variável de ambiente ou cofre. Nunca na pasta, na linha de comando visível ou no chat.
 - Nunca deixe um servidor acessível de fora sem autenticação ligada.
@@ -52,6 +72,10 @@ A janela de permissão de administrador, a reinicialização e o primeiro login 
 - Conteúdo restrito vai em outro espaço, com outra chave. Etiqueta não é fechadura.
 
 ## Passos
+
+### Desvio para demonstração
+
+Leia o estado e, se for um exercício fictício, encerre este percurso antes dos passos 1 a 11. Mostre a consulta em arquivos e a experiência simulada de quem receberia acesso. Registre “demonstração concluída” separadamente do servidor pendente. Encaminhe para o ensaio da etapa 4 e a prova pelos arquivos. Só entre no fluxo de implantação se o pedido for real.
 
 ### 1. Ler o estado
 
@@ -72,7 +96,7 @@ Uma pergunta por vez, com `AskUserQuestion`, nesta ordem. Pule o que o estado ou
 1. Quem mais vai conectar além de você?
 2. Os dados podem ficar num serviço de nuvem fora da empresa?
 3. Há alguém técnico e um servidor ou uma máquina sempre ligada?
-4. A empresa já usa algum servidor de memória com MCP?
+4. A equipe já usa alguma ferramenta em que a IA pesquisa documentos automaticamente?
 5. Em qual IA cada pessoa vai consultar (Claude Code, Claude Desktop, Codex, outra)?
 
 ### 3. Recomendar e confirmar o caminho
@@ -89,8 +113,8 @@ Prós e contras de cada caminho:
 | Caminho | Prós | Contras |
 |---|---|---|
 | Hindsight na nuvem | Nada para instalar nem manter. Fica no ar sem depender de um computador ligado. Várias pessoas conectam pelo mesmo endereço. Atualizações e backup são do fornecedor | Os dados saem da empresa e ficam com o fornecedor. Custa por uso, e a carga inicial pode pesar. Depende de internet e da continuidade do serviço. Chave por pessoa e outros controles dependem do plano |
-| Hindsight local, em Docker | Os dados não saem do computador. Sem mensalidade do servidor: paga só o modelo de linguagem usado na carga. Bom para testar antes de decidir. Dá para apagar e refazer à vontade | Só funciona com o computador ligado e o Docker rodando. Ninguém mais conecta. Precisa instalar o Docker (no Windows, também o WSL), o que pede administrador e às vezes reinicialização. O Docker Desktop tem licença paga para empresas grandes. Pesa na memória e no disco da máquina |
-| Hindsight em servidor próprio | Os dados ficam na infraestrutura da empresa. Várias pessoas conectam. A empresa controla versão, backup e acesso | Exige alguém técnico para instalar, ligar HTTPS e autenticação, atualizar e fazer backup. Custo do servidor. Se cair, todo mundo fica sem memória até alguém consertar. A autenticação padrão usa uma chave única para todos |
+| Hindsight local, em Docker | A base fica no computador. Um modelo externo pode receber textos. Sem mensalidade do servidor: paga só o modelo de linguagem usado na carga. Bom para testar antes de decidir. Dá para apagar e refazer à vontade | Só funciona com o computador ligado e o Docker rodando. Ninguém mais conecta. Precisa instalar o Docker (no Windows, também o WSL), o que pede administrador e às vezes reinicialização. O Docker Desktop tem licença paga para empresas grandes. Pesa na memória e no disco da máquina |
+| Hindsight em servidor próprio | A empresa hospeda a base. Verifique onde o modelo processa os textos. Várias pessoas conectam. A empresa controla versão, backup e acesso | Exige alguém técnico para instalar, ligar HTTPS e autenticação, atualizar e fazer backup. Custo do servidor. Se cair, todo mundo fica sem memória até alguém consertar. A autenticação padrão usa uma chave única para todos |
 | Outro servidor | Aproveita o que a empresa já paga e já sabe operar. Não cria mais uma ferramenta | Esta skill não conferiu os comandos dele. Pode não ter `recall` com etiquetas, data e documento, e aí o recall ativo e a prova perdem força. Confira o contrato de `referencias/outro-servidor.md` antes |
 
 Diga qual você recomenda e por quê, com os prós e contras que pesam para esta pessoa, e espere ela confirmar. Na pergunta com `AskUserQuestion`, a descrição de cada opção traz o principal pró e o principal contra. Só então registre a decisão em `operacao/STACK.md`, a partir de `modelos/STACK.md`, com o nome de quem decidiu. Campo que ainda não se sabe fica como "a definir".
@@ -146,7 +170,7 @@ Em cada `retain`:
 | `document_id` | O caminho do arquivo dentro da pasta |
 | `tags` | Tipo, fonte e origem (`interna` ou `externa`) |
 
-Diga antes quantos arquivos são e peça ok. Registre na tabela "Carga" de `operacao/STACK.md` a data, o commit e o número de documentos.
+Só agora mostre a lista real por tipo, quantidade, destino, exclusões e custo. Explique que carregar é enviar ou copiar esses textos para busca. Peça ok apenas para essa carga, separado da escolha do serviço e de mudanças no agente. Se houver recusa, mantenha a consulta por arquivos. Registre na tabela "Carga" de `operacao/STACK.md` a data, o commit e o número de documentos.
 
 ### 7. Ligar o MCP
 
@@ -197,7 +221,7 @@ A etapa só está pronta se as três coisas acontecerem:
 
 Se a IA não chamou o `recall`, o problema é a instrução ou a permissão: ajuste e repita. Se chamou e veio errado, o problema é a carga ou a página: corrija na pasta e sincronize. Repita com mais duas perguntas, uma delas sem resposta na base.
 
-Registre o resultado em `operacao/STACK.md`. Sem os três pontos, a etapa continua `em andamento`.
+Para a pergunta sem resposta, exija a consulta automática e o reconhecimento da lacuna. Não exija citação de um fato ausente. Registre os três testes em `operacao/STACK.md` e mantenha a etapa em andamento se algum falhar.
 
 ### 10. Sincronizar
 

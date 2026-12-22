@@ -16,6 +16,20 @@ Conecte uma fonte por vez. Fonte entra como evidência. As páginas com dono con
 
 Nesta etapa a fonte chega até a pasta. Ela passa a voltar pelo `recall` na etapa 3, quando o banco é carregado. Se a etapa 3 já foi feita, termine cada fonte nova com a sincronização de `/brain-3-stack`.
 
+## Condução da experiência
+
+Leia o objetivo, o modo, as decisões e o próximo passo em `.brain/estado.md` quando existir. Retome no primeiro ponto pendente. Se a pessoa pediu o percurso completo, avance entre as skills sem exigir novos comandos. Se pediu só uma etapa, respeite o recorte. Não transforme uma sugestão de próximo comando em uma pausa.
+
+- Antes de uma decisão, mostre uma conquista observável e explique a próxima necessidade com uma pergunta do trabalho da pessoa. Por exemplo, “Já encontrei o limite aprovado na pasta. Para a equipe consultar de outros computadores, precisamos decidir onde guardar a cópia compartilhada.” Use apenas fatos verificados.
+- Na primeira vez que um termo técnico fizer diferença, explique a ação em linguagem comum. Diga o que muda para quem usa, quem verá os dados, onde eles passam, o custo conhecido ou incerto e como voltar atrás, quando relevante. Explique o motivo da recomendação e o que se perde em cada alternativa. Se os botões forem curtos, dê contexto antes de exibi-los. Se a pessoa perguntar “por quê?”, responda antes de retomar a decisão. Dúvida não é consentimento.
+- Separe escolha do caminho, autorização de ação sensível e teste. Só peça autorização no ponto de uso, com escopo concreto. Não repita autorizações válidas. Faça o restante que for independente. Não peça que a pessoa escolha tecnologias só para conhecer o produto.
+- Para uma demonstração fictícia, use uma pasta isolada, papéis inventados e fontes sintéticas. Simule as decisões reversíveis e identifique as suposições. Não peça entrevistas reais, credenciais nem acesso a contas. Não publique, instale serviços ou mude instruções globais. Mostre o equivalente em produção e o teste necessário. Distinga simulado, verificado e pendente. Se a pessoa pedir uma implantação real depois, comece em pasta separada, sem promover fatos ou aprovações fictícias.
+- Mantenha um guia vivo para a pessoa no README.md da base, preservando conteúdo existente. Atualize ao concluir cada etapa ou diante de bloqueio. Inclua a pergunta de sucesso, resposta com link e data, público e exclusões, decisões com motivo, passos para repetir, teste realizado, lacunas e próxima ação com responsável. No modo fictício, ensine a substituir cada exemplo pelo material próprio. Guarde o andamento técnico no estado e ligue os dois. Ao fechar, ofereça o guia e uma pergunta para experimentar. Os limites de linhas abaixo só se aplicam à mensagem, nunca ao guia.
+
+### Descobrir a utilidade da fonte
+
+Parta de uma pergunta ainda sem resposta. Explique qual documento pode resolvê-la. Chame o contrato de “combinado sobre o que entra, quem lê e quando atualizar”. Mostre a primeira resposta antes e depois da entrada, com trecho, data e caminho. Diferencie importar uma vez de manter atualizado. Só proponha automação depois de demonstrar a utilidade. Em demonstração, use um documento sintético local e registre a simulação em vez de pedir a aprovação de um dono fictício. Confira duplicidade e exclusões. Não abra sistemas externos.
+
 ## Como perguntar
 
 Toda pergunta à pessoa, inclusive os pedidos de ok, é feita com a ferramenta de pergunta estruturada do agente (`AskUserQuestion` no Claude Code), nunca como texto solto no chat.

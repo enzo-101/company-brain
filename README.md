@@ -2,6 +2,12 @@
 
 Um conjunto de skills que guia a montagem da memória de uma empresa ou de um time, passo a passo. No fim, a IA de cada pessoa está ligada à memória por MCP e consulta com `recall` antes de responder, sem ninguém pedir.
 
+## Experimente com a Equipe Farol
+
+Você confirmaria 16 lojas se a norma só aprovasse 12? Abra o [exemplo fictício](exemplos/farol/README.md) e siga a resposta até a fonte. Para experimentar as 20 perguntas e montar seu plano, baixe o [guia interativo](exemplos/guia-interativo.html) e abra o HTML no navegador. Ele funciona offline. Baixe o plano antes de fechar a aba.
+
+Com as skills instaladas, peça “Quero conhecer o Company Brain com um exemplo fictício do início ao fim”. O agente demonstra o uso dos arquivos e simula o acesso da equipe. Para usar documentos reais, abra uma pasta nova e indique uma pergunta que sua equipe precisa responder. A cada etapa, o agente atualiza o guia da base e explica as escolhas antes de pedir acesso ou instalar serviços.
+
 ## A sequência
 
 | Ordem | Skill | O que entrega | Pronta quando |

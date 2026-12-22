@@ -68,3 +68,9 @@ Cada teste listou pontos em que o agente precisou adivinhar. Os mais importantes
 3. Rode `/brain-3-stack` com a nuvem ou com Docker e vá até o teste de aceite. É este passo que mostra se o objetivo final se cumpre.
 4. Rode `/brain-4-distribuir` com uma segunda pessoa, em outra máquina.
 5. Anote onde o agente precisou adivinhar e corrija o texto da skill naquele ponto.
+
+## Oficina Farol em 22/12/2026
+
+Um agente novo respondeu às 20 perguntas do [exemplo](exemplos/farol/README.md) por arquivos, sem receber o gabarito. Acertou 15 respostas com fonte, reconheceu três lacunas e não divulgou informação em duas perguntas restritas. O gabarito foi proposto por IA. Os dados restritos estavam ausentes. A prova não mede permissões entre contas nem busca automática por MCP.
+
+O guia foi testado em larguras de 390 e 1280 pixels, incluindo a seleção das perguntas e o download do plano. O verificador de estrutura foi testado com quebras de linha LF e CRLF.

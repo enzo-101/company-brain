@@ -39,13 +39,30 @@ Crie só as pastas que já têm conteúdo. Pasta vazia passa a impressão de tra
 
 O banco é texto simples porque texto sobrevive à troca de ferramenta: o servidor de memória da etapa 3 pode mudar sem refazer nada daqui.
 
+## Condução da experiência
+
+Leia o objetivo, o modo, as decisões e o próximo passo em `.brain/estado.md` quando existir. Retome no primeiro ponto pendente. Se a pessoa pediu o percurso completo, avance entre as skills sem exigir novos comandos. Se pediu só uma etapa, respeite o recorte. Não transforme uma sugestão de próximo comando em uma pausa.
+
+- Antes de uma decisão, mostre uma conquista observável e explique a próxima necessidade com uma pergunta do trabalho da pessoa. Por exemplo, “Já encontrei o limite aprovado na pasta. Para a equipe consultar de outros computadores, precisamos decidir onde guardar a cópia compartilhada.” Use apenas fatos verificados.
+- Na primeira vez que um termo técnico fizer diferença, explique a ação em linguagem comum. Diga o que muda para quem usa, quem verá os dados, onde eles passam, o custo conhecido ou incerto e como voltar atrás, quando relevante. Explique o motivo da recomendação e o que se perde em cada alternativa. Se os botões forem curtos, dê contexto antes de exibi-los. Se a pessoa perguntar “por quê?”, responda antes de retomar a decisão. Dúvida não é consentimento.
+- Separe escolha do caminho, autorização de ação sensível e teste. Só peça autorização no ponto de uso, com escopo concreto. Não repita autorizações válidas. Faça o restante que for independente. Não peça que a pessoa escolha tecnologias só para conhecer o produto.
+- Para uma demonstração fictícia, use uma pasta isolada, papéis inventados e fontes sintéticas. Simule as decisões reversíveis e identifique as suposições. Não peça entrevistas reais, credenciais nem acesso a contas. Não publique, instale serviços ou mude instruções globais. Mostre o equivalente em produção e o teste necessário. Distinga simulado, verificado e pendente. Se a pessoa pedir uma implantação real depois, comece em pasta separada, sem promover fatos ou aprovações fictícias.
+- Mantenha um guia vivo para a pessoa no README.md da base, preservando conteúdo existente. Atualize ao concluir cada etapa ou diante de bloqueio. Inclua a pergunta de sucesso, resposta com link e data, público e exclusões, decisões com motivo, passos para repetir, teste realizado, lacunas e próxima ação com responsável. No modo fictício, ensine a substituir cada exemplo pelo material próprio. Guarde o andamento técnico no estado e ligue os dois. Ao fechar, ofereça o guia e uma pergunta para experimentar. Os limites de linhas abaixo só se aplicam à mensagem, nunca ao guia.
+
+### Primeiro resultado
+
+Abra com o destino em uma frase. Descubra a pergunta que a pessoa quer conseguir responder e qual evidência permitiria aceitar a resposta. Se necessário, amadureça essa pergunta durante a entrevista. Antes de criar páginas, resuma em poucas linhas o objetivo, o público, o limite de acesso, a fonte e o teste. Se estiver claro, execute. Ao terminar, percorra ao vivo pergunta → página → trecho original. Mostre também uma pergunta sem evidência. Adie decisões sobre servidor e distribuição.
+
+Em uma demonstração já solicitada, pule a entrevista e a escolha de hospedagem. Crie um exemplo local completo com uma regra aprovada, uma proposta diferente e uma lacuna. Prepare uma segunda fonte sintética que responda a uma pergunta nova. Demonstre a etapa 2, explique as etapas 3 e 4 em simulação e execute a prova pelos arquivos. Se o modo estiver indefinido, ofereça “Ver um exemplo fictício” junto das opções de material inicial.
+
 ## Como perguntar
 
 Toda pergunta à pessoa, inclusive os pedidos de ok, é feita com a ferramenta de pergunta estruturada do agente (`AskUserQuestion` no Claude Code), nunca como texto solto no chat.
 
 - Uma pergunta por vez. A próxima só sai depois da resposta, e é escrita a partir dela.
-- Cada pergunta traz de 2 a 4 opções curtas, tiradas do que a pessoa já disse ou do que está na pasta. A opção recomendada, quando houver, vem primeiro, com "(recomendado)".
-- A pessoa sempre pode responder com as próprias palavras em "Outro". Quando a pergunta pede texto livre, as opções servem de atalho, e o enunciado diz que dá para escrever em "Outro".
+- A primeira pergunta do passo 2b aceita somente texto livre. Omita o campo `options` e não ofereça sugestões nem a opção "Outro". Se a ferramenta exigir alternativas, faça essa pergunta diretamente no chat.
+- Cada uma das demais perguntas traz de 2 a 4 opções curtas, tiradas do que a pessoa já disse ou do que está na pasta. A opção recomendada, quando houver, vem primeiro, com "(recomendado)".
+- Nas demais perguntas, a pessoa sempre pode responder com as próprias palavras em "Outro". Quando a pergunta pede texto livre, as opções servem de atalho, e o enunciado diz que dá para escrever em "Outro".
 - Não pergunte o que a pasta, o estado ou uma resposta anterior já dizem.
 - Se o agente não tiver essa ferramenta, faça uma pergunta por mensagem.
 
@@ -75,7 +92,7 @@ A janela de permissão de administrador, a reinicialização e o primeiro login 
 
 A pasta do brain é a que a pessoa indicar, ou uma pasta nova `<nome>-brain` dentro da pasta de trabalho. Procure `.brain/estado.md` só nela. Não vasculhe pastas vizinhas.
 
-Se já existir, mostre o estado e pergunte o que a pessoa quer acrescentar. Não recrie um banco que já existe.
+Se já existir, mostre o estado e pergunte o que a pessoa quer acrescentar. Não recrie um banco que já existe. Quando o próximo passo já estiver decidido, retome direto.
 
 ### 2. Entrevistar
 
@@ -86,17 +103,17 @@ Siga "Como perguntar": `AskUserQuestion`, uma pergunta por vez. A ordem é esta:
 - Se tiver, peça o material e leia antes de seguir, com as regras do passo 4. Pule para o item c.
 - Se não tiver, siga para o item b.
 
-**b. Sem material.** Pergunte primeiro: "Me conte sobre você e a sua empresa." Com base na resposta, faça mais **3 perguntas**, uma por chamada, cada uma sobre a maior lacuna que sobrou: o que a pessoa faz no dia a dia, com quem trabalha, que termos e ferramentas usa, o que costuma dar errado. Não use uma lista fixa. As três precisam sair do que ela respondeu.
+**b. Sem material.** Faça a primeira pergunta apenas com campo de texto livre. Use exatamente “Me conte um pouco sobre você e a empresa ou projeto que vamos documentar. Escreva com suas palavras o nome, o que vocês fazem e qual é seu papel.” Com base na resposta, faça até **3 perguntas** se ainda houver lacunas, uma por chamada, cada uma sobre a maior lacuna que sobrou: o que a pessoa faz no dia a dia, com quem trabalha, que termos e ferramentas usa, o que costuma dar errado. Não use uma lista fixa. As perguntas precisam sair do que ela respondeu.
 
 **c. A pergunta principal.** "O que a IA precisa saber sempre sobre o seu trabalho, o seu time ou o seu departamento?" Use `multiSelect`, com opções tiradas do material ou das respostas (por exemplo: os clientes em andamento, as regras de um processo, os termos internos, as decisões recentes). Peça que a pessoa detalhe em "Outro" o que não couber nas opções. As páginas do passo 5 e as perguntas de teste do passo 6 saem desta resposta.
 
 **d. Quem consulta.** Quem vai consultar, e se há algo que parte dessas pessoas não pode ver.
 
-**e. Onde mora.** Onde o banco vai morar. A primeira opção é a recomendada:
+**e. Onde mora.** Onde o banco vai morar. Recomende conforme o uso. Para testes, prefira a pasta local. Para trabalhar em equipe, compare as opções privadas.
 
 | Opção | Para quem | Limite |
 |---|---|---|
-| Repositório privado no GitHub (recomendado) | Quem quer que outras pessoas e agentes se conectem depois | Precisa de conta no GitHub |
+| Repositório privado no GitHub | Quem quer que outras pessoas e agentes se conectem depois | Precisa de conta no GitHub |
 | Outro serviço de git privado que a empresa já usa | Empresas que já têm GitLab, Bitbucket ou parecido | O mesmo |
 | Só neste computador | Um teste, ou uso de uma pessoa só | Ninguém mais conecta. A etapa 4 vai pedir a nuvem antes de distribuir |
 

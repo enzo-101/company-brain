@@ -36,7 +36,7 @@ function andar(dir, out = []) {
   return out;
 }
 function frontmatter(texto) {
-  const t = texto.replace(/^﻿/, "");
+  const t = texto.replace(/\r\n?/g, "\n").replace(/^﻿/, "");
   if (!t.startsWith("---")) return null;
   const fim = t.indexOf("\n---", 3);
   if (fim < 0) return null;
