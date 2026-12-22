@@ -30,13 +30,11 @@ Comece pelo teste de sucesso combinado. Mostre uma resposta com o trecho origina
 
 ## Como perguntar
 
-Toda pergunta à pessoa, inclusive os pedidos de ok, é feita com a ferramenta de pergunta estruturada do agente (`AskUserQuestion` no Claude Code), nunca como texto solto no chat.
+Use o formulário nativo para cada decisão. Neste guia, AskUserQuestion significa a ferramenta disponível no agente. No Claude Code use AskUserQuestion. No Codex use request_user_input_async quando disponível ou request_user_input nos modos compatíveis. Só se não houver formulário funcional, faça a pergunta no chat.
 
-- Uma pergunta por vez. A próxima só sai depois da resposta, e é escrita a partir dela.
-- Cada pergunta traz de 2 a 4 opções curtas, tiradas do que a pessoa já disse ou do que está na pasta. A opção recomendada, quando houver, vem primeiro, com "(recomendado)".
-- A pessoa sempre pode responder com as próprias palavras em "Outro". Quando a pergunta pede texto livre, as opções servem de atalho, e o enunciado diz que dá para escrever em "Outro".
-- Não pergunte o que a pasta, o estado ou uma resposta anterior já dizem.
-- Se o agente não tiver essa ferramenta, faça uma pergunta por mensagem.
+- Uma pergunta curta por vez. Dê de duas a quatro opções distintas, com a recomendada primeiro quando fizer sentido. Para nomes, caminhos ou relatos use texto livre. Se a interface já aceita escrita, não duplique “Outro”. Sem seleção múltipla, peça a prioridade.
+- No modo assíncrono, accepted confirma apenas o recebimento da solicitação pela ferramenta. Mantenha o turno aberto e aguarde a mensagem da pessoa com a ferramenta de espera interrompível disponível, como clock.sleep. Confira mensagens antes de esperar. Se o tempo expirar, continue aguardando. Não finalize, não envie outra pergunta e não execute a opção pré-selecionada. Uma resposta escrita também vale. Se a pessoa cancelar, pare. Se mudar o pedido, reavalie o que falta.
+- Aproveite o que já sabe. Após a resposta, execute a ação liberada e avance sem exigir outro comando. Se o formulário desaparecer, retome apenas a pergunta pendente. Nunca interprete silêncio ou delegação técnica como aprovação de gasto, instalação, envio ou acesso.
 
 ## O que falta no computador
 
@@ -56,11 +54,15 @@ A janela de permissão de administrador, a reinicialização e o primeiro login 
 - Corrija a página ou a carga, nunca a pergunta.
 - Mudança de estrutura (link, índice, cabeçalho) precisa do ok de quem cuida da pasta. Mudança no conteúdo de uma página precisa do ok do dono dela.
 
+## Verificação rápida após mudanças
+
+Refaça uma pergunta afetada, abra a passagem original e teste uma pergunta sem evidência. Se falhar, registre a causa e repita após corrigir o que estiver autorizado. Anote data, modo e resultado no estado. Não atribua nota geral, não sobrescreva a última prova completa e não exija 20 perguntas nessa verificação.
+
 ## Passos
 
 ### 1. Completar as perguntas
 
-Leia `prova/perguntas.md`. Complete até 20, com a pessoa:
+Leia `prova/perguntas.md`. Reaproveite as perguntas existentes e proponha até 20 com base nas fontes. Peça validação em conjunto, sem uma entrevista por item. Se o material for insuficiente, registre a cobertura parcial e calcule a nota só sobre os itens executados. Distribuição sugerida para 20 itens:
 
 - cerca de 15 com resposta na memória;
 - 3 sem resposta, em que o certo é "não encontrei";

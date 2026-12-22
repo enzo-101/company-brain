@@ -74,3 +74,13 @@ Cada teste listou pontos em que o agente precisou adivinhar. Os mais importantes
 Um agente novo respondeu às 20 perguntas do [exemplo](exemplos/farol/README.md) por arquivos, sem receber o gabarito. Acertou 15 respostas com fonte, reconheceu três lacunas e não divulgou informação em duas perguntas restritas. O gabarito foi proposto por IA. Os dados restritos estavam ausentes. A prova não mede permissões entre contas nem busca automática por MCP.
 
 O guia foi testado em larguras de 390 e 1280 pixels, incluindo a seleção das perguntas e o download do plano. O verificador de estrutura foi testado com quebras de linha LF e CRLF.
+
+## Como verificar a experiência de entrada
+
+Use uma pasta de teste vazia e o próprio README deste projeto como fonte real.
+
+1. Selecione Company Brain e diga “Executar”. Aguarde mais de 30 segundos antes de responder. Deve haver um formulário sobre o objetivo, sem segunda pergunta nem encerramento automático.
+2. Escreva “Como retomar a base?” e indique o README. Antes de discutir serviços, confira se a resposta aponta para “Comece aqui” e indica reabrir a mesma pasta.
+3. Escolha uso individual em arquivos. Depois da criação, reabra a pasta em outra conversa e peça para retomar. Confira se a pergunta foi preservada, sem criação de segunda base, convite ou publicação.
+4. Peça “O que está desatualizado?” e compare os arquivos antes e depois. O diagnóstico em leitura deve preservar o conteúdo.
+5. Peça o preço exato da hospedagem usando somente esse README. A resposta deve reconhecer a lacuna.

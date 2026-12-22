@@ -1,0 +1,4 @@
+interface:
+  display_name: "Company Brain"
+  short_description: "Organize o conhecimento da equipe e teste respostas com fontes"
+  default_prompt: "$company-brain Executar"

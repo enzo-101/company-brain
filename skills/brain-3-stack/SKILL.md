@@ -42,13 +42,11 @@ Para implantação real, comece pelo uso. Exemplo adaptável de pergunta após a
 
 ## Como perguntar
 
-Toda pergunta à pessoa, inclusive os pedidos de ok, é feita com a ferramenta de pergunta estruturada do agente (`AskUserQuestion` no Claude Code), nunca como texto solto no chat.
+Use o formulário nativo para cada decisão. Neste guia, AskUserQuestion significa a ferramenta disponível no agente. No Claude Code use AskUserQuestion. No Codex use request_user_input_async quando disponível ou request_user_input nos modos compatíveis. Só se não houver formulário funcional, faça a pergunta no chat.
 
-- Uma pergunta por vez. A próxima só sai depois da resposta, e é escrita a partir dela.
-- Cada pergunta traz de 2 a 4 opções curtas, tiradas do que a pessoa já disse ou do que está na pasta. A opção recomendada, quando houver, vem primeiro, com "(recomendado)".
-- A pessoa sempre pode responder com as próprias palavras em "Outro". Quando a pergunta pede texto livre, as opções servem de atalho, e o enunciado diz que dá para escrever em "Outro".
-- Não pergunte o que a pasta, o estado ou uma resposta anterior já dizem.
-- Se o agente não tiver essa ferramenta, faça uma pergunta por mensagem.
+- Uma pergunta curta por vez. Dê de duas a quatro opções distintas, com a recomendada primeiro quando fizer sentido. Para nomes, caminhos ou relatos use texto livre. Se a interface já aceita escrita, não duplique “Outro”. Sem seleção múltipla, peça a prioridade.
+- No modo assíncrono, accepted confirma apenas o recebimento da solicitação pela ferramenta. Mantenha o turno aberto e aguarde a mensagem da pessoa com a ferramenta de espera interrompível disponível, como clock.sleep. Confira mensagens antes de esperar. Se o tempo expirar, continue aguardando. Não finalize, não envie outra pergunta e não execute a opção pré-selecionada. Uma resposta escrita também vale. Se a pessoa cancelar, pare. Se mudar o pedido, reavalie o que falta.
+- Aproveite o que já sabe. Após a resposta, execute a ação liberada e avance sem exigir outro comando. Se o formulário desaparecer, retome apenas a pergunta pendente. Nunca interprete silêncio ou delegação técnica como aprovação de gasto, instalação, envio ou acesso.
 
 ## O que falta no computador
 
@@ -91,13 +89,7 @@ Decida pelo estado da etapa 3, e não pela existência de arquivos:
 
 ### 2. Perguntar
 
-Uma pergunta por vez, com `AskUserQuestion`, nesta ordem. Pule o que o estado ou uma resposta anterior já dizem:
-
-1. Quem mais vai conectar além de você?
-2. Os dados podem ficar num serviço de nuvem fora da empresa?
-3. Há alguém técnico e um servidor ou uma máquina sempre ligada?
-4. A equipe já usa alguma ferramenta em que a IA pesquisa documentos automaticamente?
-5. Em qual IA cada pessoa vai consultar (Claude Code, Claude Desktop, Codex, outra)?
+Reaproveite público, agente, serviço existente e operação disponível. Recomende um caminho com benefício, custo conhecido ou incerto, destino dos dados e como desfazer. Pergunte só o que mudar a decisão, uma coisa por vez. Confirme privacidade, gasto e permissões no ponto de uso. Aceite “escolha por mim” para decisões técnicas. Se faltarem condições, ofereça manter a busca pelos arquivos.
 
 ### 3. Recomendar e confirmar o caminho
 
@@ -236,4 +228,4 @@ Preencha a seção "Como entra no recall" de cada contrato em `operacao/fontes/`
 
 Marque a etapa 3 como `concluída` em `.brain/estado.md`, limpe a seção "Andamento" e atualize o próximo passo. Se houver git, proponha um commit com a mensagem `stack: <caminho escolhido>`.
 
-Mostre, em até 8 linhas: o caminho escolhido, onde roda, quantos documentos foram carregados, o resultado do teste de aceite, o custo da carga se você souber e o próximo comando. As opções são `/brain-4-distribuir` para outras pessoas conectarem, ou `/brain-prova` para rodar todas as perguntas.
+Mostre, em até 8 linhas: o caminho escolhido, onde roda, quantos documentos foram carregados, o resultado do teste de aceite, o custo da carga se você souber e o próximo benefício. No percurso completo, siga para brain-4-distribuir se houver equipe, ou brain-prova no uso individual.

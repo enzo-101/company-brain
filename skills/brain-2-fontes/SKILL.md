@@ -32,13 +32,11 @@ Parta de uma pergunta ainda sem resposta. Explique qual documento pode resolvê-
 
 ## Como perguntar
 
-Toda pergunta à pessoa, inclusive os pedidos de ok, é feita com a ferramenta de pergunta estruturada do agente (`AskUserQuestion` no Claude Code), nunca como texto solto no chat.
+Use o formulário nativo para cada decisão. Neste guia, AskUserQuestion significa a ferramenta disponível no agente. No Claude Code use AskUserQuestion. No Codex use request_user_input_async quando disponível ou request_user_input nos modos compatíveis. Só se não houver formulário funcional, faça a pergunta no chat.
 
-- Uma pergunta por vez. A próxima só sai depois da resposta, e é escrita a partir dela.
-- Cada pergunta traz de 2 a 4 opções curtas, tiradas do que a pessoa já disse ou do que está na pasta. A opção recomendada, quando houver, vem primeiro, com "(recomendado)".
-- A pessoa sempre pode responder com as próprias palavras em "Outro". Quando a pergunta pede texto livre, as opções servem de atalho, e o enunciado diz que dá para escrever em "Outro".
-- Não pergunte o que a pasta, o estado ou uma resposta anterior já dizem.
-- Se o agente não tiver essa ferramenta, faça uma pergunta por mensagem.
+- Uma pergunta curta por vez. Dê de duas a quatro opções distintas, com a recomendada primeiro quando fizer sentido. Para nomes, caminhos ou relatos use texto livre. Se a interface já aceita escrita, não duplique “Outro”. Sem seleção múltipla, peça a prioridade.
+- No modo assíncrono, accepted confirma apenas o recebimento da solicitação pela ferramenta. Mantenha o turno aberto e aguarde a mensagem da pessoa com a ferramenta de espera interrompível disponível, como clock.sleep. Confira mensagens antes de esperar. Se o tempo expirar, continue aguardando. Não finalize, não envie outra pergunta e não execute a opção pré-selecionada. Uma resposta escrita também vale. Se a pessoa cancelar, pare. Se mudar o pedido, reavalie o que falta.
+- Aproveite o que já sabe. Após a resposta, execute a ação liberada e avance sem exigir outro comando. Se o formulário desaparecer, retome apenas a pergunta pendente. Nunca interprete silêncio ou delegação técnica como aprovação de gasto, instalação, envio ou acesso.
 
 ## O que falta no computador
 
@@ -65,11 +63,11 @@ A janela de permissão de administrador, a reinicialização e o primeiro login 
 
 ### 1. Ler o estado
 
-Leia `.brain/estado.md`. Se a etapa 1 não foi feita, peça `/brain-1-banco` primeiro. Marque a etapa 2 como `em andamento`.
+Leia `.brain/estado.md`. Se a etapa 1 não foi feita, abra a skill irmã brain-1-banco e execute primeiro a parte necessária. Marque a etapa 2 como `em andamento`.
 
 ### 2. Mapear
 
-Não presuma quais ferramentas a pessoa usa. Pergunte, para cada tipo de fonte que interessa a ela, qual é a ferramenta e em que conta: onde as reuniões são gravadas ou transcritas, qual é o CRM, onde ficam os documentos, por onde o time conversa. Uma mesma fonte pode ter mais de uma ferramenta, e cada uma ganha a sua linha.
+Consulte o estado e os nomes dos conectores disponíveis, sem abrir contas ou conteúdos por conta própria. Relacione a lacuna mais útil a uma fonte e explique qual pergunta ela destrava. Só pergunte pela ferramenta ou conta se isso mudar o próximo acesso. Mapeie primeiro essa fonte e amplie conforme necessário.
 
 Crie ou atualize `operacao/FONTES.md` com uma linha por fonte e estas colunas:
 
@@ -99,7 +97,7 @@ Ordene as fontes que estão `a conectar` por três critérios:
 
 Na dúvida, reuniões costumam ser o melhor começo: têm data, contexto e o motivo das decisões.
 
-Pergunte com `AskUserQuestion` por qual começar. Use como opções as 2 a 4 melhores colocadas, a recomendada primeiro, e ponha na descrição de cada uma o motivo em uma frase.
+Se a fonte já foi escolhida, siga com ela. Se houver só uma, explique o benefício e confirme apenas o acesso necessário. Quando houver várias e faltar a escolha, pergunte com `AskUserQuestion` por qual começar. Use como opções as 2 a 4 melhores colocadas, a recomendada primeiro, e ponha na descrição de cada uma o motivo em uma frase.
 
 Depois da escolha, entenda como a pessoa usa aquele sistema hoje, uma pergunta por vez. As perguntas saem do que ela disse e do que ainda falta para desenhar a rotina. Não use uma lista fixa. Por exemplo: o que ela mais procura ali, se já exporta ou sincroniza algo, qual é o plano da conta, quem tem acesso, se há alguém técnico, onde o banco está hospedado.
 
@@ -203,4 +201,4 @@ Atualize `.brain/estado.md`: a linha da fonte na tabela de fontes, a etapa 2 com
 
 Se houver git, proponha um commit com tudo, com a mensagem `fontes: <fonte>`.
 
-Mostre, em até 8 linhas: o que entrou, quantos arquivos, o que ficou de fora, a pendência mais importante, o resultado do teste de chegada e o próximo comando. As opções são `/brain-2-fontes` de novo para outra fonte, ou `/brain-3-stack` para ligar o servidor de memória e o MCP.
+Mostre, em até 8 linhas: o que entrou, quantos arquivos, o que ficou de fora, a pendência mais importante, o resultado do teste de chegada e o próximo benefício. No percurso completo, siga para brain-3-stack se a pessoa quiser consulta automática, ou brain-prova nos arquivos.

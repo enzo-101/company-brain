@@ -1,4 +1,6 @@
-# HANDOFF: conectar {{IA da pessoa}} à memória de {{empresa ou time}}
+# Como consultar a memória de {{empresa ou time}} com {{IA da pessoa}}
+
+Sua primeira pergunta será “{{pergunta permitida}}”. Confira se a resposta traz {{resultado esperado}} e abra {{link da evidência permitida}}. Se faltar acesso, avise a pessoa indicada abaixo sem enviar chaves ou senhas.
 
 Para: {{nome da pessoa}} · Gerado em: {{AAAA-MM-DD}} · Quem cuida da memória: {{nome de quem cuida}}
 

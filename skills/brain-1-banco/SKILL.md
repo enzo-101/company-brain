@@ -1,11 +1,11 @@
 ---
 name: brain-1-banco
-description: Etapa 1 do Company Brain. Cria o banco de memória de uma empresa ou de um time, que é uma pasta de Markdown versionada com mapa de entrada, regras para agentes, páginas com dono e data, e as primeiras páginas escritas a partir do que a pessoa já tem. Use quando pedirem para começar, criar ou montar um company brain, um second brain da empresa, uma base de conhecimento para IA ou a "memória da empresa", e sempre que a pasta ainda não tiver `.brain/estado.md`.
+description: Monta a base inicial de Markdown, organiza fontes e testa a primeira pergunta. Use para a etapa de banco ou quando a skill company-brain encaminhar a criação da base.
 ---
 
 # Etapa 1: banco de memória
 
-O Company Brain é montado em cinco skills. O objetivo final é uma IA conectada por MCP que consulta a memória com `recall` antes de responder, sem ninguém pedir. Cada skill entrega uma parte que já funciona e termina dizendo qual é a próxima.
+O Company Brain é montado em cinco skills. O objetivo final é uma IA conectada por MCP que consulta a memória com `recall` antes de responder, sem ninguém pedir. Cada skill entrega uma parte que já funciona e passa o resultado à próxima no percurso completo.
 
 1. `brain-1-banco`: onde o conhecimento mora (esta).
 2. `brain-2-fontes`: como cada fonte chega até o banco.
@@ -53,18 +53,15 @@ Leia o objetivo, o modo, as decisões e o próximo passo em `.brain/estado.md` q
 
 Abra com o destino em uma frase. Descubra a pergunta que a pessoa quer conseguir responder e qual evidência permitiria aceitar a resposta. Se necessário, amadureça essa pergunta durante a entrevista. Antes de criar páginas, resuma em poucas linhas o objetivo, o público, o limite de acesso, a fonte e o teste. Se estiver claro, execute. Ao terminar, percorra ao vivo pergunta → página → trecho original. Mostre também uma pergunta sem evidência. Adie decisões sobre servidor e distribuição.
 
-Em uma demonstração já solicitada, pule a entrevista e a escolha de hospedagem. Crie um exemplo local completo com uma regra aprovada, uma proposta diferente e uma lacuna. Prepare uma segunda fonte sintética que responda a uma pergunta nova. Demonstre a etapa 2, explique as etapas 3 e 4 em simulação e execute a prova pelos arquivos. Se o modo estiver indefinido, ofereça “Ver um exemplo fictício” junto das opções de material inicial.
+Em uma demonstração já solicitada, pule a entrevista e a escolha de hospedagem. Crie um exemplo local completo com uma regra aprovada, uma proposta diferente e uma lacuna. Prepare uma segunda fonte sintética que responda a uma pergunta nova. Demonstre a etapa 2, explique as etapas 3 e 4 em simulação e execute a prova pelos arquivos.
 
 ## Como perguntar
 
-Toda pergunta à pessoa, inclusive os pedidos de ok, é feita com a ferramenta de pergunta estruturada do agente (`AskUserQuestion` no Claude Code), nunca como texto solto no chat.
+Use o formulário nativo para cada decisão. Neste guia, AskUserQuestion significa a ferramenta disponível no agente. No Claude Code use AskUserQuestion. No Codex use request_user_input_async quando disponível ou request_user_input nos modos compatíveis. Só se não houver formulário funcional, faça a pergunta no chat.
 
-- Uma pergunta por vez. A próxima só sai depois da resposta, e é escrita a partir dela.
-- A primeira pergunta do passo 2b aceita somente texto livre. Omita o campo `options` e não ofereça sugestões nem a opção "Outro". Se a ferramenta exigir alternativas, faça essa pergunta diretamente no chat.
-- Cada uma das demais perguntas traz de 2 a 4 opções curtas, tiradas do que a pessoa já disse ou do que está na pasta. A opção recomendada, quando houver, vem primeiro, com "(recomendado)".
-- Nas demais perguntas, a pessoa sempre pode responder com as próprias palavras em "Outro". Quando a pergunta pede texto livre, as opções servem de atalho, e o enunciado diz que dá para escrever em "Outro".
-- Não pergunte o que a pasta, o estado ou uma resposta anterior já dizem.
-- Se o agente não tiver essa ferramenta, faça uma pergunta por mensagem.
+- Uma pergunta curta por vez. Dê de duas a quatro opções distintas, com a recomendada primeiro quando fizer sentido. Para nomes, caminhos ou relatos use texto livre. Se a interface já aceita escrita, não duplique “Outro”. Sem seleção múltipla, peça a prioridade.
+- No modo assíncrono, accepted confirma apenas o recebimento da solicitação pela ferramenta. Mantenha o turno aberto e aguarde a mensagem da pessoa com a ferramenta de espera interrompível disponível, como clock.sleep. Confira mensagens antes de esperar. Se o tempo expirar, continue aguardando. Não finalize, não envie outra pergunta e não execute a opção pré-selecionada. Uma resposta escrita também vale. Se a pessoa cancelar, pare. Se mudar o pedido, reavalie o que falta.
+- Aproveite o que já sabe. Após a resposta, execute a ação liberada e avance sem exigir outro comando. Se o formulário desaparecer, retome apenas a pergunta pendente. Nunca interprete silêncio ou delegação técnica como aprovação de gasto, instalação, envio ou acesso.
 
 ## O que falta no computador
 
@@ -96,16 +93,11 @@ Se já existir, mostre o estado e pergunte o que a pessoa quer acrescentar. Não
 
 ### 2. Entrevistar
 
-Siga "Como perguntar": `AskUserQuestion`, uma pergunta por vez. A ordem é esta:
+**a. Objetivo.** Se ainda faltar, abra o formulário com “Que pergunta você quer que a IA consiga responder sobre o seu trabalho?”. Ofereça “O que ficou decidido?”, “Como fazemos um processo?”, “Como estão os clientes ou projetos?” e “O que oferecemos e para quem?”. Aceite uma pergunta escrita. Se a opção for ampla, use o contexto para chegar a um caso concreto.
 
-**a. Contexto que já existe.** Pergunte se a pessoa já tem material sobre ela, o time ou a empresa para usar como contexto. Opções: indicar uma pasta, anexar ou colar texto, não ter nada escrito.
+**b. Evidência.** Pergunte “Onde está a melhor informação para responder isso?” com opções de indicar arquivo ou pasta, enviar link, colar um trecho ou contar de memória. Se já recebeu material, use-o. Para um relato, pergunte em texto livre apenas o que falta para responder. Identifique-o como relato na entrevista datada. Não o trate como aprovação formal.
 
-- Se tiver, peça o material e leia antes de seguir, com as regras do passo 4. Pule para o item c.
-- Se não tiver, siga para o item b.
-
-**b. Sem material.** Faça a primeira pergunta apenas com campo de texto livre. Use exatamente “Me conte um pouco sobre você e a empresa ou projeto que vamos documentar. Escreva com suas palavras o nome, o que vocês fazem e qual é seu papel.” Com base na resposta, faça até **3 perguntas** se ainda houver lacunas, uma por chamada, cada uma sobre a maior lacuna que sobrou: o que a pessoa faz no dia a dia, com quem trabalha, que termos e ferramentas usa, o que costuma dar errado. Não use uma lista fixa. As perguntas precisam sair do que ela respondeu.
-
-**c. A pergunta principal.** "O que a IA precisa saber sempre sobre o seu trabalho, o seu time ou o seu departamento?" Use `multiSelect`, com opções tiradas do material ou das respostas (por exemplo: os clientes em andamento, as regras de um processo, os termos internos, as decisões recentes). Peça que a pessoa detalhe em "Outro" o que não couber nas opções. As páginas do passo 5 e as perguntas de teste do passo 6 saem desta resposta.
+**c. Primeira resposta.** A meta é chegar a uma resposta em cinco minutos quando houver evidência acessível. Aplique os limites e a triagem do passo 4 antes de ler ou copiar. Use um único item permitido. Mostre a resposta em uma frase, a passagem com link e data, e uma lacuna real. Sem evidência, peça apenas o trecho que falta. Não espere pela configuração de hospedagem para mostrar esse resultado. Antes de gravar, confirme o público e a permissão para incluir o material.
 
 **d. Quem consulta.** Quem vai consultar, e se há algo que parte dessas pessoas não pode ver.
 
@@ -127,7 +119,7 @@ Se não houver nada escrito, a entrevista vira a primeira fonte: grave as respos
 
 Copie de `modelos/` e preencha: `AGENTS.md`, `MAPA.md`, `README.md`, `.brain/estado.md`, `.brain/pendencias.md` e `gitignore.txt` (salve como `.gitignore`). Ao preencher, tire dos modelos as linhas que falam do que ainda não existe nesta pasta.
 
-Marque a etapa 1 como `em andamento` no estado.
+Só após conferir a resposta e a passagem original, marque a etapa 1 como `em andamento` no estado.
 
 ### 4. Trazer os originais
 
@@ -146,7 +138,7 @@ Se o conteúdo restrito for necessário para alguém, ele é outro brain, em out
 
 ### 5. Escrever as primeiras páginas
 
-Escreva de 3 a 10 páginas no total, só as que cobrem o que a pessoa disse que a IA precisa saber sempre.
+Comece com uma página se bastar. Escreva até 10 páginas no total, só as que cobrem o que a pessoa disse que a IA precisa saber sempre.
 
 | Tipo de pergunta | Onde | Modelo |
 |---|---|---|
@@ -191,7 +183,7 @@ Pergunta sem nenhuma fonte não ganha página. Ela vai para "Perguntas ainda sem
 
 ### 6. Guardar as perguntas
 
-Preencha `prova/perguntas.md` a partir de `modelos/perguntas.md`, transformando cada item do que a IA precisa saber sempre na pergunta que alguém faria para chegar nele. Escreva de 5 a 10. Você pode propor a resposta esperada a partir das fontes, sempre marcada como "a confirmar com o dono". A skill `brain-prova` parte desse arquivo.
+Preencha `prova/perguntas.md` a partir de `modelos/perguntas.md`, transformando cada item do que a IA precisa saber sempre na pergunta que alguém faria para chegar nele. Comece pela pergunta real e uma sem resposta. Amplie para 5 a 10 quando houver material. Você pode propor a resposta esperada a partir das fontes, sempre marcada como "a confirmar com o dono". A skill `brain-prova` parte desse arquivo.
 
 ### 7. Conferir
 
@@ -219,4 +211,4 @@ Mostre, em até 10 linhas:
 - uma lacuna concreta;
 - o que ficou de fora e por quê;
 - avisos de segurança, se houver, e o conflito mais importante para o dono decidir;
-- o próximo comando: `/brain-2-fontes` para ligar uma fonte, ou `/brain-prova` para medir o que já existe.
+- a próxima ação aplicável. No percurso completo, abra brain-2-fontes e prossiga.

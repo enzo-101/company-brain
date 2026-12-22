@@ -7,6 +7,14 @@
 - Quem consulta:
 - Repositório remoto: nenhum
 
+## Retomada
+
+- Pergunta de sucesso:
+- Escopo e exclusões:
+- Escolhas adiadas:
+- Última verificação rápida (data, modo, resultado e evidência):
+- Pergunta pendente (limpar ao responder):
+
 ## Etapas
 
 | Etapa | Skill | Estado | Data | O que foi decidido |
@@ -23,4 +31,3 @@
 |---|---|---|---|---|
 
 ## Próximo passo
-

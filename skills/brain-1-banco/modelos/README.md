@@ -1,12 +1,22 @@
 # Memória de {{empresa ou time}}
 
-Base de conhecimento compartilhada. Pessoas e agentes de IA consultam o mesmo conteúdo.
+## Experimente agora
+
+**{{pergunta de sucesso}}**
+
+{{resposta verificada}} · [Abrir evidência]({{link}}) · {{data}}
+
+Ainda falta confirmar {{lacuna}}.
+
+## Como manter a base
+
+Peça “O que ficou desatualizado?” para revisar, “Incorpore esta reunião” para acrescentar um registro permitido ou “Teste as respostas” para conferir as fontes. [Ver andamento](.brain/estado.md).
 
 ## Como usar
 
 - **Para ler:** abra a pasta no Obsidian ("Abrir pasta como cofre") ou navegue pelo repositório. Comece por `MAPA.md`.
 - **Para perguntar a uma IA:** abra a pasta no seu agente (Claude Code, Codex, Cowork) e pergunte. Ele segue o `AGENTS.md`.
-- **Para acrescentar:** coloque o arquivo em `fontes/` e peça ao agente para atualizar a memória.
+- **Para acrescentar:** indique o original ao agente e confirme quem pode consultá-lo antes de incluir uma cópia.
 
 ## Estrutura
 
